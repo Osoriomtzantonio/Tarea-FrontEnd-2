@@ -1,0 +1,143 @@
+/* ------------------------------
+   RESET Y ESTILOS GENERALES
+   ------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* ------------------------------
+   CONTENEDOR PRINCIPAL
+   ------------------------------ */
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-principal {
+    text-align: center;
+    color: white;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------
+   CONTENEDOR DE TARJETAS CON FLEXBOX
+   ------------------------------ */
+.contenedor-tarjetas {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* ------------------------------
+   ESTILOS DE CADA TARJETA
+   ------------------------------ */
+.tarjeta {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    /* Flexbox interno para centrar contenido */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ------------------------------
+   FOTO DE PERFIL
+   ------------------------------ */
+.foto-perfil {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid #007bff;
+    object-fit: cover;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* ------------------------------
+   NOMBRE
+   ------------------------------ */
+.nombre {
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* ------------------------------
+   DESCRIPCIÓN
+   ------------------------------ */
+.descripcion {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-size: 0.95em;
+    flex-grow: 1;
+}
+
+/* ------------------------------
+   BOTÓN
+   ------------------------------ */
+.boton {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.boton:hover {
+    background: #0056b3;
+    transform: scale(1.05);
+}
+
+.boton:active {
+    transform: scale(0.95);
+}
+
+/* ------------------------------
+   RESPONSIVE DESIGN
+   ------------------------------ */
+@media (max-width: 768px) {
+    .contenedor-tarjetas {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .tarjeta {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .titulo-principal {
+        font-size: 2em;
+    }
+}
