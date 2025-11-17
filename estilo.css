@@ -1,143 +1,108 @@
-/* ------------------------------
-   RESET Y ESTILOS GENERALES
-   ------------------------------ */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --color-primary: #1e40af;
+    --color-secondary: #fcd34d;
+    --color-bg: #f9fafb;
+    --color-text: #1f2937;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    min-height: 100vh;
-    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
 }
 
-/* ------------------------------
-   CONTENEDOR PRINCIPAL
-   ------------------------------ */
-.contenedor-principal {
+/*ESTILOS BASE (MOBILE-FIRST POR DEFAULT)*/
+
+/* Este contenedor es el principal y debe volverse Flexbox en desktop */
+.main-layout {
+    padding: 20px;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-.titulo-principal {
-    text-align: center;
+.header {
+    background-color: var(--color-primary);
+    padding: 15px 20px;
     color: white;
-    font-size: 2.5em;
-    margin-bottom: 40px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-/* ------------------------------
-   CONTENEDOR DE TARJETAS CON FLEXBOX
-   ------------------------------ */
-.contenedor-tarjetas {
     display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 30px;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* ------------------------------
-   ESTILOS DE CADA TARJETA
-   ------------------------------ */
-.tarjeta {
-    background: white;
-    border-radius: 20px;
-    padding: 30px;
-    width: 320px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.nav-menu ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
-    /* Flexbox interno para centrar contenido */
+/* Barra lateral. Por defecto ocupa todo el ancho y tiene margen inferior */
+.sidebar {
+    background-color: #e5e7eb;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* ÁREA DE CONTENIDO PRINCIPAL - Por defecto va debajo del sidebar */
+.content-area {
+    padding-bottom: 20px;
+}
+
+/* Tarjetas de Noticias: En móvil, apiladas verticalmente (COLUMNA) recuerda cambiarlas despues en horizontal*/
+.news-cards-wrapper {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    gap: 20px;
 }
 
-.tarjeta:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+.news-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--color-secondary);
 }
 
-/* ------------------------------
-   FOTO DE PERFIL
-   ------------------------------ */
-.foto-perfil {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    border: 5px solid #007bff;
-    object-fit: cover;
-    margin-bottom: 20px;
-    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
-}
 
-/* ------------------------------
-   NOMBRE
-   ------------------------------ */
-.nombre {
-    font-size: 1.8em;
-    color: #333;
-    margin-bottom: 15px;
-    font-weight: 600;
-}
+/* APLICAR TUS CAMBIOS AQUÍ. ESTE ES EL PUNTO DE RUPTURA: MEDIA QUERY */
 
-/* ------------------------------
-   DESCRIPCIÓN
-   ------------------------------ */
-.descripcion {
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 25px;
-    font-size: 0.95em;
-    flex-grow: 1;
-}
 
-/* ------------------------------
-   BOTÓN
-   ------------------------------ */
-.boton {
-    background: #007bff;
-    color: white;
-    border: none;
-    padding: 12px 35px;
-    border-radius: 25px;
-    font-size: 1em;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
-}
+/* ¿QUÉ HACER?: Aplica la lógica aquí para transformar el layout a 2 columnas */
+@media (min-width: 768px) {
 
-.boton:hover {
-    background: #0056b3;
-    transform: scale(1.05);
-}
-
-.boton:active {
-    transform: scale(0.95);
-}
-
-/* ------------------------------
-   RESPONSIVE DESIGN
-   ------------------------------ */
-@media (max-width: 768px) {
-    .contenedor-tarjetas {
-        flex-direction: column;
-        align-items: center;
+    /* A. SINERGIA #1: Modifica .main-layout para activar 2 columnas (Horizontal) */
+    .main-layout {
+        /* APLICAR AQUÍ: display, flex-direction, gap, align-items */
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        align-items: flex-start;
     }
 
-    .tarjeta {
-        width: 100%;
-        max-width: 350px;
+    /* B. MANEJO DE ANCHOS: Define el sidebar con ancho fijo y el contenido flexible */
+    .sidebar {
+        /* APLICAR AQUÍ: flex (para fijar ancho a 250px) y margin-bottom: 0 */
+        flex: 0 0 250px;
+        margin-bottom: 0;
     }
 
-    .titulo-principal {
-        font-size: 2em;
+    .content-area {
+        /* APLICAR AQUÍ: flex (para ocupar el espacio restante) */
+        flex: 1;
+    }
+
+    /* C. SINERGIA #2: Adapta las tarjetas de noticias a una fila de 2 */
+    .news-cards-wrapper {
+        /* APLICAR AQUÍ: flex-direction (para pasar a horizontal), flex-wrap */
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .news-card {
+        /* APLICAR AQUÍ: flex (para que 2 quepan en la fila) */
+        flex: 1 1 calc(50% - 10px);
     }
 }
