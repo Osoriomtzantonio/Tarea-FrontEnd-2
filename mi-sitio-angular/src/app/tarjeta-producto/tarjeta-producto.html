@@ -1,0 +1,54 @@
+<main class="pagina-principal">
+  <div class="header-principal">
+    <h1>Componente Tarjeta de Producto Responsivo</h1>
+    <p class="subtitulo">Ejemplo de diseno adaptativo con Angular</p>
+    <a routerLink="/investigacion" class="btn-investigacion">
+      Ver Investigacion Completa
+    </a>
+  </div>
+
+  <div class="tarjeta-producto">
+    <div class="imagen-contenedor">
+      <img [src]="imagenUrl" [alt]="titulo" class="producto-imagen">
+    </div>
+
+    <div class="contenido">
+      <h2 class="producto-titulo">{{ titulo }}</h2>
+      <p class="producto-descripcion">{{ descripcion }}</p>
+      <p class="producto-precio">${{ precio.toFixed(2) }}</p>
+      <button class="btn-agregar" (click)="agregarAlCarrito()">
+        Anadir al Carrito
+      </button>
+    </div>
+  </div>
+
+  <div class="info-responsive">
+    <h3>Caracteristicas Responsivas Implementadas:</h3>
+    <div class="caracteristicas-grid">
+      <div class="caracteristica">
+        <h4>Movil (< 600px)</h4>
+        <ul>
+          <li>Layout vertical</li>
+          <li>Ancho: 90%</li>
+          <li>Imagen arriba</li>
+        </ul>
+      </div>
+      <div class="caracteristica">
+        <h4>Tablet (600-992px)</h4>
+        <ul>
+          <li>Layout horizontal</li>
+          <li>Imagen: 40%</li>
+          <li>Contenido: 60%</li>
+        </ul>
+      </div>
+      <div class="caracteristica">
+        <h4>Desktop (> 992px)</h4>
+        <ul>
+          <li>Layout horizontal</li>
+          <li>Max-width: 1000px</li>
+          <li>Tipografia aumentada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,498 @@
+<div class="investigacion-container">
+  <header class="hero">
+    <h1>Investigacion: Estilos por Componente y Diseno Adaptativo en Angular</h1>
+    <a routerLink="/" class="btn-volver">Volver a la Demo</a>
+  </header>
+
+  <nav class="tabla-contenidos">
+    <h2>Tabla de Contenidos</h2>
+    <ul>
+      <li><a href="#encapsulation">1. View Encapsulation en Angular</a></li>
+      <li><a href="#rwd-awd">2. Patrones de Diseno Web Adaptativo</a></li>
+      <li><a href="#imagenes">3. Imagenes Responsivas Avanzadas</a></li>
+    </ul>
+  </nav>
+
+  <section id="encapsulation" class="seccion">
+    <h2>1. View Encapsulation (Encapsulacion de Vista) en Angular</h2>
+
+    <div class="subseccion">
+      <h3>Que es View Encapsulation?</h3>
+      <p>
+        View Encapsulation es un mecanismo de Angular que controla como los estilos CSS de un componente
+        afectan al resto de la aplicacion. Permite aislar los estilos de un componente para que no
+        interfieran con otros componentes.
+      </p>
+    </div>
+
+    <div class="subseccion">
+      <h3>Modos de Encapsulacion</h3>
+
+      <div class="modo">
+        <h4>ViewEncapsulation.Emulated (Por defecto)</h4>
+        <p><strong>Descripcion:</strong> Angular emula el comportamiento del Shadow DOM sin usarlo realmente.</p>
+        <p><strong>Como funciona:</strong> Angular agrega atributos unicos a los elementos del componente y modifica los selectores CSS para que solo afecten a ese componente.</p>
+        <p><strong>Ejemplo de atributo generado:</strong> <code>_ngcontent-abc-123</code></p>
+
+        <div class="ventajas-desventajas">
+          <div class="ventajas">
+            <h5>Ventajas:</h5>
+            <ul>
+              <li>Compatibilidad con todos los navegadores</li>
+              <li>Los estilos estan aislados por componente</li>
+            </ul>
+          </div>
+          <div class="desventajas">
+            <h5>Desventajas:</h5>
+            <ul>
+              <li>Los estilos globales aun pueden afectar al componente</li>
+              <li>Agrega markup adicional al HTML</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="codigo">
+          <pre><code>&#64;Component(&#123;
+  selector: 'app-ejemplo',
+  templateUrl: './ejemplo.component.html',
+  styleUrls: ['./ejemplo.component.css'],
+  encapsulation: ViewEncapsulation.Emulated // Modo por defecto
+&#125;)</code></pre>
+        </div>
+      </div>
+
+      <div class="modo">
+        <h4>ViewEncapsulation.None</h4>
+        <p><strong>Descripcion:</strong> No hay encapsulacion de estilos.</p>
+        <p><strong>Como funciona:</strong> Los estilos del componente se agregan al DOM global y pueden afectar a toda la aplicacion.</p>
+
+        <div class="ventajas-desventajas">
+          <div class="ventajas">
+            <h5>Ventajas:</h5>
+            <ul>
+              <li>Util para crear estilos globales desde un componente</li>
+              <li>No hay overhead de procesamiento</li>
+            </ul>
+          </div>
+          <div class="desventajas">
+            <h5>Desventajas:</h5>
+            <ul>
+              <li>Los estilos pueden causar conflictos con otros componentes</li>
+              <li>Dificulta el mantenimiento en aplicaciones grandes</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="codigo">
+          <pre><code>&#64;Component(&#123;
+  selector: 'app-ejemplo',
+  templateUrl: './ejemplo.component.html',
+  styleUrls: ['./ejemplo.component.css'],
+  encapsulation: ViewEncapsulation.None
+&#125;)</code></pre>
+        </div>
+      </div>
+
+      <div class="modo">
+        <h4>ViewEncapsulation.ShadowDom</h4>
+        <p><strong>Descripcion:</strong> Utiliza la API nativa del Shadow DOM del navegador.</p>
+        <p><strong>Como funciona:</strong> Crea un verdadero Shadow DOM para el componente, aislando completamente sus estilos.</p>
+
+        <div class="ventajas-desventajas">
+          <div class="ventajas">
+            <h5>Ventajas:</h5>
+            <ul>
+              <li>Aislamiento total de estilos</li>
+              <li>Estandar web nativo</li>
+              <li>Los estilos globales NO afectan al componente</li>
+            </ul>
+          </div>
+          <div class="desventajas">
+            <h5>Desventajas:</h5>
+            <ul>
+              <li>No compatible con navegadores antiguos</li>
+              <li>Mayor complejidad para depuracion</li>
+              <li>Los estilos globales no penetran</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="codigo">
+          <pre><code>&#64;Component(&#123;
+  selector: 'app-ejemplo',
+  templateUrl: './ejemplo.component.html',
+  styleUrls: ['./ejemplo.component.css'],
+  encapsulation: ViewEncapsulation.ShadowDom
+&#125;)</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="subseccion">
+      <h3>Como Afecta a los Estilos de los Componentes?</h3>
+      <ol>
+        <li><strong>Emulated:</strong> Los estilos son especificos del componente pero pueden ser sobrescritos por estilos globales con mayor especificidad.</li>
+        <li><strong>None:</strong> Los estilos del componente se convierten en estilos globales.</li>
+        <li><strong>ShadowDom:</strong> Los estilos estan completamente aislados, ni entran ni salen del componente.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="rwd-awd" class="seccion">
+    <h2>2. Patrones de Diseno Web Adaptativo</h2>
+
+    <div class="subseccion">
+      <h3>Responsive Web Design (RWD)</h3>
+      <p><strong>Definicion:</strong> Es un enfoque de diseno web que hace que las paginas web se rendericen bien en diferentes dispositivos y tamanos de pantalla utilizando un unico codigo base.</p>
+
+      <h4>Caracteristicas principales:</h4>
+      <ul>
+        <li><strong>Fluido y flexible:</strong> Utiliza unidades relativas (%, em, rem, vw, vh) en lugar de pixeles fijos.</li>
+        <li><strong>Media Queries:</strong> Adapta el diseno segun el tamano de la pantalla mediante CSS.</li>
+        <li><strong>Imagenes flexibles:</strong> Las imagenes se escalan proporcionalmente.</li>
+        <li><strong>Mobile First:</strong> Generalmente se diseña primero para moviles y luego se expande para pantallas mas grandes.</li>
+        <li><strong>Un solo codigo HTML:</strong> El mismo HTML sirve para todos los dispositivos.</li>
+      </ul>
+
+      <div class="ventajas-desventajas">
+        <div class="ventajas">
+          <h5>Ventajas:</h5>
+          <ul>
+            <li>Facil mantenimiento (un solo codigo)</li>
+            <li>Mejor SEO (una sola URL)</li>
+            <li>Experiencia de usuario consistente</li>
+            <li>Costo de desarrollo menor</li>
+          </ul>
+        </div>
+        <div class="desventajas">
+          <h5>Desventajas:</h5>
+          <ul>
+            <li>Puede ser mas lento en dispositivos moviles (carga todo el contenido)</li>
+            <li>Menos control sobre la experiencia especifica de cada dispositivo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="codigo">
+        <h5>Ejemplo de implementacion:</h5>
+        <pre><code>/* Mobile First */
+.contenedor &#123;
+  width: 100%;
+  padding: 10px;
+&#125;
+
+/* Tablet */
+&#64;media (min-width: 768px) &#123;
+  .contenedor &#123;
+    width: 750px;
+    margin: 0 auto;
+  &#125;
+&#125;
+
+/* Desktop */
+&#64;media (min-width: 1024px) &#123;
+  .contenedor &#123;
+    width: 1000px;
+  &#125;
+&#125;</code></pre>
+      </div>
+    </div>
+
+    <div class="subseccion">
+      <h3>Adaptive Web Design (AWD)</h3>
+      <p><strong>Definicion:</strong> Es un enfoque que detecta el dispositivo del usuario y carga un diseno predefinido especificamente optimizado para ese dispositivo.</p>
+
+      <h4>Caracteristicas principales:</h4>
+      <ul>
+        <li><strong>Layouts predefinidos:</strong> Tiene layouts fijos para tamanos de pantalla especificos (ej: 320px, 768px, 1024px).</li>
+        <li><strong>Deteccion del dispositivo:</strong> Usa JavaScript o server-side para detectar el dispositivo.</li>
+        <li><strong>Experiencias personalizadas:</strong> Puede cargar contenido diferente segun el dispositivo.</li>
+        <li><strong>Breakpoints estaticos:</strong> Diseños especificos para anchos determinados.</li>
+      </ul>
+
+      <div class="ventajas-desventajas">
+        <div class="ventajas">
+          <h5>Ventajas:</h5>
+          <ul>
+            <li>Mayor control sobre la experiencia en cada dispositivo</li>
+            <li>Puede optimizar el rendimiento cargando solo lo necesario</li>
+            <li>Permite caracteristicas especificas por dispositivo</li>
+          </ul>
+        </div>
+        <div class="desventajas">
+          <h5>Desventajas:</h5>
+          <ul>
+            <li>Mas trabajo de desarrollo (multiples versiones)</li>
+            <li>Mantenimiento mas complejo</li>
+            <li>Posibles problemas con tamanos de pantalla no contemplados</li>
+            <li>Puede requerir multiples URLs o deteccion compleja</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="codigo">
+        <h5>Ejemplo de implementacion:</h5>
+        <pre><code>// Deteccion del ancho de pantalla
+const anchoPantalla = window.innerWidth;
+let layoutClase;
+
+if (anchoPantalla < 768) &#123;
+  layoutClase = 'layout-mobile';
+&#125; else if (anchoPantalla < 1024) &#123;
+  layoutClase = 'layout-tablet';
+&#125; else &#123;
+  layoutClase = 'layout-desktop';
+&#125;
+
+document.body.classList.add(layoutClase);</code></pre>
+      </div>
+    </div>
+
+    <div class="subseccion">
+      <h3>Diferencias Principales entre RWD y AWD</h3>
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspecto</th>
+              <th>Responsive (RWD)</th>
+              <th>Adaptive (AWD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Enfoque</td>
+              <td>Fluido y continuo</td>
+              <td>Fijo y por niveles</td>
+            </tr>
+            <tr>
+              <td>Flexibilidad</td>
+              <td>Se adapta a cualquier tamano</td>
+              <td>Se adapta a tamanos predefinidos</td>
+            </tr>
+            <tr>
+              <td>Codigo</td>
+              <td>Un solo codigo</td>
+              <td>Multiples versiones o deteccion</td>
+            </tr>
+            <tr>
+              <td>Carga</td>
+              <td>Carga todo el contenido</td>
+              <td>Puede cargar selectivamente</td>
+            </tr>
+            <tr>
+              <td>Implementacion</td>
+              <td>CSS (Media Queries)</td>
+              <td>CSS + JavaScript/Server</td>
+            </tr>
+            <tr>
+              <td>Mantenimiento</td>
+              <td>Mas facil</td>
+              <td>Mas complejo</td>
+            </tr>
+            <tr>
+              <td>Rendimiento</td>
+              <td>Puede ser mas lento en movil</td>
+              <td>Puede ser mas rapido (carga selectiva)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="subseccion">
+      <h3>Cual usar?</h3>
+      <ul>
+        <li><strong>RWD:</strong> Recomendado para la mayoria de proyectos modernos. Es mas mantenible y funciona bien en la mayoria de casos.</li>
+        <li><strong>AWD:</strong> Util cuando se necesita experiencias muy diferentes por dispositivo o cuando el rendimiento es critico.</li>
+        <li><strong>Hibrido:</strong> Muchos proyectos modernos combinan ambos enfoques, usando RWD como base y AWD para casos especificos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="imagenes" class="seccion">
+    <h2>3. Uso de srcset y picture (Bonus)</h2>
+    <p class="intro">Las etiquetas avanzadas de HTML permiten servir imagenes optimizadas segun el dispositivo, mejorando el rendimiento y la experiencia del usuario mas alla de lo que CSS puede hacer.</p>
+
+    <div class="subseccion">
+      <h3>srcset Attribute</h3>
+      <p>El atributo <code>srcset</code> permite especificar multiples versiones de una imagen para diferentes resoluciones de pantalla.</p>
+
+      <div class="codigo">
+        <h5>Sintaxis:</h5>
+        <pre><code>&lt;img
+  src="imagen-default.jpg"
+  srcset="imagen-pequena.jpg 480w,
+          imagen-mediana.jpg 768w,
+          imagen-grande.jpg 1200w"
+  sizes="(max-width: 600px) 480px,
+         (max-width: 900px) 768px,
+         1200px"
+  alt="Descripcion de la imagen"&gt;</code></pre>
+      </div>
+
+      <h4>Explicacion:</h4>
+      <ul>
+        <li><code>480w</code>, <code>768w</code>, <code>1200w</code>: El sufijo 'w' indica el ancho intrinseco de la imagen en pixeles.</li>
+        <li><code>sizes</code>: Indica al navegador que tamano tendra la imagen en diferentes condiciones.</li>
+        <li>El navegador elige automaticamente la imagen mas apropiada.</li>
+      </ul>
+
+      <h4>Ventajas:</h4>
+      <ul>
+        <li>Ahorro de ancho de banda en dispositivos moviles</li>
+        <li>Imagenes mas nitidas en pantallas de alta resolucion (Retina)</li>
+        <li>El navegador optimiza la seleccion</li>
+      </ul>
+    </div>
+
+    <div class="subseccion">
+      <h3>picture Element</h3>
+      <p>La etiqueta <code>&lt;picture&gt;</code> ofrece mas control que <code>srcset</code>, permitiendo diferentes imagenes para diferentes condiciones (no solo resolucion).</p>
+
+      <div class="codigo">
+        <h5>Sintaxis:</h5>
+        <pre><code>&lt;picture&gt;
+  &lt;!-- Imagen para movil --&gt;
+  &lt;source
+    media="(max-width: 600px)"
+    srcset="imagen-movil.jpg"&gt;
+
+  &lt;!-- Imagen para tablet --&gt;
+  &lt;source
+    media="(max-width: 1024px)"
+    srcset="imagen-tablet.jpg"&gt;
+
+  &lt;!-- Imagen para desktop --&gt;
+  &lt;source
+    media="(min-width: 1025px)"
+    srcset="imagen-desktop.jpg"&gt;
+
+  &lt;!-- Fallback para navegadores sin soporte --&gt;
+  &lt;img src="imagen-default.jpg" alt="Descripcion"&gt;
+&lt;/picture&gt;</code></pre>
+      </div>
+
+      <h4>Casos de uso avanzados:</h4>
+
+      <div class="codigo">
+        <h5>1. Diferentes formatos de imagen:</h5>
+        <pre><code>&lt;picture&gt;
+  &lt;!-- WebP para navegadores compatibles --&gt;
+  &lt;source type="image/webp" srcset="imagen.webp"&gt;
+
+  &lt;!-- AVIF para navegadores muy modernos --&gt;
+  &lt;source type="image/avif" srcset="imagen.avif"&gt;
+
+  &lt;!-- JPG como fallback --&gt;
+  &lt;img src="imagen.jpg" alt="Descripcion"&gt;
+&lt;/picture&gt;</code></pre>
+      </div>
+
+      <div class="codigo">
+        <h5>2. Art Direction (diferentes composiciones):</h5>
+        <pre><code>&lt;picture&gt;
+  &lt;!-- En movil: imagen cuadrada enfocada en el producto --&gt;
+  &lt;source
+    media="(max-width: 600px)"
+    srcset="producto-cuadrado.jpg"&gt;
+
+  &lt;!-- En desktop: imagen panoramica con contexto --&gt;
+  &lt;source
+    media="(min-width: 601px)"
+    srcset="producto-panoramico.jpg"&gt;
+
+  &lt;img src="producto-default.jpg" alt="Producto"&gt;
+&lt;/picture&gt;</code></pre>
+      </div>
+    </div>
+
+    <div class="subseccion">
+      <h3>Combinando srcset con picture</h3>
+      <div class="codigo">
+        <pre><code>&lt;picture&gt;
+  &lt;source
+    media="(max-width: 600px)"
+    srcset="movil-pequeno.jpg 480w,
+            movil-grande.jpg 960w"
+    sizes="100vw"&gt;
+
+  &lt;source
+    media="(min-width: 601px)"
+    srcset="desktop-pequeno.jpg 1024w,
+            desktop-grande.jpg 2048w"
+    sizes="(max-width: 1200px) 100vw, 1200px"&gt;
+
+  &lt;img src="default.jpg" alt="Imagen responsiva"&gt;
+&lt;/picture&gt;</code></pre>
+      </div>
+    </div>
+
+    <div class="subseccion">
+      <h3>Ventajas de usar srcset y picture</h3>
+      <ol>
+        <li><strong>Rendimiento:</strong> Los dispositivos moviles no descargan imagenes innecesariamente grandes.</li>
+        <li><strong>Calidad:</strong> Pantallas de alta densidad (Retina) reciben imagenes de mayor resolucion.</li>
+        <li><strong>Art Direction:</strong> Puedes mostrar composiciones diferentes segun el dispositivo.</li>
+        <li><strong>Formato moderno:</strong> Puedes servir formatos nuevos (WebP, AVIF) con fallback.</li>
+        <li><strong>Automatico:</strong> El navegador elige la mejor opcion sin JavaScript.</li>
+      </ol>
+    </div>
+
+    <div class="subseccion">
+      <h3>Diferencias entre srcset y picture</h3>
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Caracteristica</th>
+              <th>srcset</th>
+              <th>picture</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Proposito</td>
+              <td>Resolucion y densidad</td>
+              <td>Art direction y formatos</td>
+            </tr>
+            <tr>
+              <td>Complejidad</td>
+              <td>Simple</td>
+              <td>Mas complejo</td>
+            </tr>
+            <tr>
+              <td>Control</td>
+              <td>El navegador decide</td>
+              <td>Mas control del desarrollador</td>
+            </tr>
+            <tr>
+              <td>Media Queries</td>
+              <td>Via sizes</td>
+              <td>Via source media</td>
+            </tr>
+            <tr>
+              <td>Formatos</td>
+              <td>Mismo formato</td>
+              <td>Multiples formatos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="subseccion">
+      <h3>Recomendaciones de uso</h3>
+      <ul>
+        <li><strong>Usa srcset cuando:</strong> Solo necesites diferentes resoluciones de la misma imagen.</li>
+        <li><strong>Usa picture cuando:</strong> Necesites diferentes recortes, composiciones o formatos de imagen.</li>
+        <li><strong>Combina ambos:</strong> Para maximo control y optimizacion.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer-investigacion">
+    <a routerLink="/" class="btn-volver">Volver a la Demo</a>
+    <p>Proyecto educativo - Semana 6 - Frontend Development</p>
+  </footer>
+</div>
